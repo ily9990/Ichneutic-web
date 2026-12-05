@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<title>CTI by Ichneutic · Cyber threat intelligence</title>
+<script src="./ichneutic-auth.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;background:#05070c;}
+  a{color:#38d4da;text-decoration:none;}
+  a:hover{color:#8ff0f4;}
+  [data-rv]{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+  [data-rv].rv-in{opacity:1;transform:none;}
+  @keyframes ichShine{0%{background-position:100% 0;}55%{background-position:0% 0;}100%{background-position:0% 0;}}
+  @keyframes hunterTurn{from{transform:perspective(120px) rotateY(0deg);}to{transform:perspective(120px) rotateY(360deg);}}
+</style>
+</helmet>
+
+<div style="background:#05070c;color:#e8eef7;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;min-height:100vh;overflow-x:hidden;">
+
+  <!-- NAV -->
+  <div style="position:sticky;top:0;z-index:50;background:rgba(5,7,12,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);">
+    <div style="max-width:1200px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;gap:40px;">
+      <a href="./" aria-label="CTI by Ichneutic, back to Ichneutic" style="flex:none;display:block;">{{ brandNav }}</a>
+      <div style="flex:1;min-width:0;height:24px;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;column-gap:30px;row-gap:40px;font-family:'Chakra Petch';font-size:15px;font-weight:500;line-height:24px;">
+        <a href="#how" style="color:#aab3c2;" style-hover="color:#e8eef7;">How it works</a>
+        <a href="#brand" style="color:#aab3c2;" style-hover="color:#e8eef7;">Brand protection</a>
+        <a href="#sources" style="color:#aab3c2;" style-hover="color:#e8eef7;">Sources</a>
+        <a href="#output" style="color:#aab3c2;" style-hover="color:#e8eef7;">Integrations</a>
+        <a href="#security" style="color:#aab3c2;" style-hover="color:#e8eef7;">Security</a>
+        <a href="./docs.html" style="color:#aab3c2;" style-hover="color:#e8eef7;">Docs</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;flex:none;font-family:'Chakra Petch';">
+        <a href="./account.html" style="font-size:15px;font-weight:500;color:#aab3c2;white-space:nowrap;" style-hover="color:#e8eef7;">{{ signInLabel }}</a>
+        <a href="#demo" style="font-size:15px;font-weight:600;padding:10px 20px;border-radius:50px;background:#38d4da;color:#04262a;" style-hover="background:#8ff0f4;color:#04262a;">Book a demo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO + EXAMPLE FINDING -->
+  <div style="position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-280px;left:50%;transform:translateX(-50%);width:1100px;height:760px;background:radial-gradient(ellipse at center,rgba(56,212,218,.12),transparent 65%);pointer-events:none;"></div>
+    <div style="position:relative;max-width:1200px;margin:0 auto;padding:88px 32px 96px;">
+      <div style="max-width:840px;display:flex;flex-direction:column;gap:24px;">
+        <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.6px;color:#38d4da;">CYBER THREAT INTELLIGENCE</div>
+        <h1 style="margin:0;font-family:'Chakra Petch';font-size:clamp(44px,6.4vw,80px);line-height:1.02;font-weight:700;letter-spacing:-2px;text-wrap:balance;">What's being said, sold and built against you.</h1>
+        <p style="margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:#aab3c2;max-width:680px;text-wrap:pretty;">CTI watches the open web, the dark web, certificate logs and app stores for your brands, your people and your payment cards. Every finding shows the evidence and the source that found it.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-family:'Chakra Petch';">
+          <a href="#demo" style="font-size:16px;font-weight:600;padding:14px 28px;border-radius:50px;background:#38d4da;color:#04262a;" style-hover="background:#8ff0f4;color:#04262a;">Book a demo</a>
+          <a href="#demo" onClick="{{ pickPartner }}" style="font-size:16px;font-weight:500;padding:14px 28px;border-radius:50px;border:1px solid rgba(255,255,255,.22);color:#e8eef7;" style-hover="border-color:#38d4da;color:#38d4da;">Become a design partner</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 28px;">
+          <sc-for list="{{ heroPoints }}" as="p" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:9px;font-size:15.5px;color:#c8d0dd;"><span style="font-family:'IBM Plex Mono';color:#4fe39a;">✓</span>{{ p }}</div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div id="finding" ref="{{ findRef }}" style="scroll-margin-top:90px;margin-top:64px;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;background:#0a0e17;box-shadow:0 40px 110px rgba(0,0,0,.6);">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);">
+          <span style="font-family:'Chakra Petch';font-size:17px;font-weight:600;">Example finding</span>
+          <span style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1px;padding:3px 9px;border-radius:6px;background:rgba(255,180,77,.12);color:#ffb44d;">SAMPLE DATA</span>
+          <span style="flex:1;"></span>
+          <span style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:.8px;color:#aab3c2;">{{ findStatus }}</span>
+          <button onClick="{{ replay }}" style="font-family:'Chakra Petch';font-size:14px;font-weight:500;padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#e8eef7;cursor:pointer;" style-hover="border-color:#38d4da;color:#38d4da;">↻ Replay</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;">
+          <div style="flex:1 1 560px;min-width:0;padding:24px 24px 12px;border-right:1px solid rgba(255,255,255,.08);">
+            <div style="padding:16px 18px;border-radius:12px;background:rgba(56,212,218,.07);border:1px solid rgba(56,212,218,.28);">
+              <div style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1.2px;color:#38d4da;">WHAT YOU PROTECT</div>
+              <div style="font-size:17px;line-height:1.55;margin-top:8px;text-wrap:pretty;">The AcmeBank name and its domain, acmebank.com.</div>
+              <div style="font-family:'IBM Plex Mono';font-size:12px;color:#8b95a8;margin-top:10px;">Brand sweep · 6 domain zones · page visits on</div>
+            </div>
+            <div style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1.2px;color:#8b95a8;margin:24px 0 4px;">WHAT CTI DID</div>
+            <div style="display:flex;flex-direction:column;">
+              <sc-for list="{{ findSteps }}" as="s" hint-placeholder-count="7">
+                <div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);opacity:{{ s.op }};transform:translateY({{ s.ty }});transition:opacity .5s ease,transform .5s ease;">
+                  <span style="font-family:'IBM Plex Mono';font-size:12px;color:#8b95a8;padding-top:3px;">{{ s.n }}</span>
+                  <div style="display:flex;flex-direction:column;gap:4px;min-width:0;">
+                    <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;">
+                      <span style="font-size:16px;font-weight:500;color:#e8eef7;">{{ s.think }}</span>
+                      <span style="font-family:'IBM Plex Mono';font-size:11.5px;color:#38d4da;">{{ s.tool }}</span>
+                    </div>
+                    <div style="font-size:15px;line-height:1.5;color:{{ s.rc }};">→ {{ s.result }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="flex:1 1 340px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:22px;opacity:{{ finalOp }};transition:opacity .7s ease;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <span style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1.2px;color:#38d4da;">THE FINDING</span>
+              <div style="display:flex;gap:6px;">
+                <span style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1px;padding:4px 10px;border-radius:6px;background:rgba(56,212,218,.12);color:#38d4da;border:1px solid rgba(56,212,218,.35);">PREDICTED</span>
+                <span style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1px;padding:4px 10px;border-radius:6px;background:rgba(255,93,108,.14);color:#ff5d6c;border:1px solid rgba(255,93,108,.4);">HIGH SEVERITY</span>
+              </div>
+            </div>
+            <div style="font-size:17px;line-height:1.6;text-wrap:pretty;">acmebamk-login.com is a live, fake AcmeBank sign-in page. CTI found it by guessing the name, before anyone had mentioned it.</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <span style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1.2px;color:#8b95a8;">WHY IT COUNTS</span>
+              <sc-for list="{{ findChain }}" as="c" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;align-items:start;">
+                  <span style="width:9px;height:9px;border-radius:50%;margin-top:7px;background:{{ c.c }};"></span>
+                  <div style="display:flex;flex-direction:column;min-width:0;">
+                    <span style="font-family:'IBM Plex Mono';font-size:13.5px;color:#e8eef7;overflow-wrap:anywhere;">{{ c.node }}</span>
+                    <span style="font-size:15px;color:#aab3c2;">{{ c.d }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <span style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1.2px;color:#8b95a8;">SUGGESTED NEXT STEPS</span>
+              <sc-for list="{{ findRecs }}" as="r" hint-placeholder-count="3">
+                <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#38d4da;">→</span><span style="font-size:15px;line-height:1.5;color:#c8d0dd;">{{ r }}</span></div>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <span style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1.2px;color:#8b95a8;">SIGNALS</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <sc-for list="{{ findSignals }}" as="t" hint-placeholder-count="5">
+                  <span style="font-family:'IBM Plex Mono';font-size:12px;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#c8d0dd;">{{ t }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-family:'IBM Plex Mono';font-size:12px;line-height:1.7;color:#8b95a8;">Risk 84 · scored from the name and the page · registration and certificate shown, not scored</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div id="how" style="scroll-margin-top:72px;background:#080b13;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);">
+    <div style="max-width:1200px;margin:0 auto;padding:96px 32px;">
+      <div data-rv="" style="max-width:720px;display:flex;flex-direction:column;gap:16px;">
+        <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.6px;color:#38d4da;">HOW IT WORKS</div>
+        <h2 style="margin:0;font-family:'Chakra Petch';font-size:clamp(32px,4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-1px;text-wrap:balance;">Name what matters. It starts looking straight away.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:48px;">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+          <div data-rv="" style="display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.02);">
+            <span style="font-family:'IBM Plex Mono';font-size:14px;font-weight:500;color:#38d4da;">{{ s.n }}</span>
+            <div style="font-family:'Chakra Petch';font-size:24px;font-weight:700;line-height:1.2;">{{ s.title }}</div>
+            <div style="font-size:16.5px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">{{ s.body }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRAND PROTECTION -->
+  <div id="brand" style="scroll-margin-top:72px;">
+    <div style="max-width:1200px;margin:0 auto;padding:96px 32px;">
+      <div data-rv="" style="max-width:720px;display:flex;flex-direction:column;gap:16px;">
+        <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.6px;color:#38d4da;">BRAND PROTECTION</div>
+        <h2 style="margin:0;font-family:'Chakra Petch';font-size:clamp(32px,4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-1px;text-wrap:balance;">Find the fake site before anyone clicks.</h2>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">CTI works out what a fake of your domain would be called and checks which of those names exist. A name that only exists waits as a candidate. It becomes a finding when the page shows your brand, or asks for passwords, cards or codes.</p>
+      </div>
+      <div data-rv="" style="margin-top:48px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#0a0e17;box-shadow:0 40px 110px rgba(0,0,0,.6);overflow:hidden;">
+        <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ff5d6c;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#ffb44d;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#4fe39a;"></span>
+          <span style="font-family:'IBM Plex Mono';font-size:12px;color:#aab3c2;margin-left:12px;">CTI · Brand · AcmeBank</span>
+          <span style="flex:1;"></span>
+          <span style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1px;padding:3px 9px;border-radius:6px;background:rgba(255,180,77,.12);color:#ffb44d;">SAMPLE DATA</span>
+        </div>
+        <div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:18px;">
+          <div style="font-family:'Chakra Petch';font-size:21px;font-weight:700;line-height:1.25;">3 findings and 2 candidates for AcmeBank</div>
+          <div style="overflow-x:auto;">
+            <div style="min-width:760px;display:flex;flex-direction:column;">
+              <div style="display:grid;grid-template-columns:minmax(200px,1.5fr) 110px 96px minmax(220px,2fr) 64px;gap:14px;padding:0 12px 10px;font-family:'IBM Plex Mono';font-size:11px;letter-spacing:1px;color:#8b95a8;">
+                <span>NAME</span><span>FOUND BY</span><span>STATE</span><span>WHY</span><span>SEV</span>
+              </div>
+              <sc-for list="{{ brandGroups }}" as="g" hint-placeholder-count="3">
+                <div style="display:flex;flex-direction:column;">
+                  <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:12px 12px 8px;border-top:1px solid rgba(255,255,255,.09);">
+                    <span style="font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:1.2px;color:#c8d0dd;">{{ g.h }}</span>
+                    <span style="font-size:13.5px;color:#8b95a8;">{{ g.note }}</span>
+                  </div>
+                  <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="2">
+                    <div style="display:grid;grid-template-columns:minmax(200px,1.5fr) 110px 96px minmax(220px,2fr) 64px;gap:14px;align-items:center;padding:10px 12px;border-radius:8px;" style-hover="background:rgba(255,255,255,.03);">
+                      <span style="font-family:'IBM Plex Mono';font-size:13.5px;color:#e8eef7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ r.name }}</span>
+                      <span style="justify-self:start;font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.8px;padding:3px 8px;border-radius:6px;color:{{ r.bc }};background:{{ r.bb }};">{{ r.by }}</span>
+                      <span style="font-family:'IBM Plex Mono';font-size:12.5px;color:#aab3c2;">{{ r.state }}</span>
+                      <span style="font-size:14.5px;line-height:1.45;color:#c8d0dd;">{{ r.why }}</span>
+                      <span style="font-family:'IBM Plex Mono';font-size:12px;font-weight:600;color:{{ r.sc }};">{{ r.sev }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-family:'IBM Plex Mono';font-size:12px;color:#8b95a8;">
+            <span><span style="color:#38d4da;">PREDICTED</span> found by guessing the name</span>
+            <span><span style="color:#c8d0dd;">OBSERVED</span> found where someone wrote or published it</span>
+            <span><span style="color:#b9b3ad;">OURS</span> registered to you, shown so nothing is hidden</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <div id="sources" style="scroll-margin-top:72px;background:#080b13;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);">
+    <div style="max-width:1200px;margin:0 auto;padding:96px 32px;">
+      <div data-rv="" style="max-width:720px;display:flex;flex-direction:column;gap:16px;">
+        <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.6px;color:#38d4da;">WHERE IT LOOKS</div>
+        <h2 style="margin:0;font-family:'Chakra Petch';font-size:clamp(32px,4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-1px;text-wrap:balance;">Four channels, one graph.</h2>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">The same domain seen in a certificate log, a forum post and a screenshot becomes one record with three sources, not three separate alerts.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:48px;">
+        <sc-for list="{{ channels }}" as="c" hint-placeholder-count="4">
+          <div data-rv="" style="display:flex;flex-direction:column;gap:14px;padding:26px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.02);">
+            <div style="font-family:'Chakra Petch';font-size:22px;font-weight:700;line-height:1.2;">{{ c.n }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;">
+              <sc-for list="{{ c.items }}" as="it" hint-placeholder-count="4">
+                <span style="font-size:14.5px;padding:5px 12px;border-radius:50px;border:1px solid rgba(255,255,255,.12);color:#c8d0dd;">{{ it }}</span>
+              </sc-for>
+            </div>
+            <sc-if value="{{ c.hasNote }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:auto;font-size:15px;line-height:1.55;color:#aab3c2;text-wrap:pretty;">{{ c.note }}</div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div data-rv="" style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:26px 28px;border:1px solid rgba(255,255,255,.1);border-radius:16px;">
+        <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span style="font-family:'Chakra Petch';font-size:34px;font-weight:700;line-height:1;color:#38d4da;">{{ l.v }}</span>
+            <span style="font-size:15.5px;line-height:1.5;color:#c8d0dd;">{{ l.t }}</span>
+          </div>
+        </sc-for>
+        <div style="font-size:15.5px;line-height:1.6;color:#aab3c2;text-wrap:pretty;align-self:center;">"Ахмед" and "Akhmed" end up as one person in the graph, not two.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT YOU GET -->
+  <div id="pages" style="scroll-margin-top:72px;">
+    <div style="max-width:1200px;margin:0 auto;padding:96px 32px;">
+      <div data-rv="" style="max-width:720px;display:flex;flex-direction:column;gap:16px;">
+        <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.6px;color:#38d4da;">WHAT YOU GET</div>
+        <h2 style="margin:0;font-family:'Chakra Petch';font-size:clamp(32px,4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-1px;text-wrap:balance;">Four pages of findings. One record per thing.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:48px;">
+        <sc-for list="{{ pages }}" as="m" hint-placeholder-count="6">
+          <div data-rv="" style="display:flex;flex-direction:column;gap:8px;padding:22px 22px 24px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <span style="font-family:'IBM Plex Mono';font-size:12px;color:#8b95a8;">{{ m.n }}</span>
+              <sc-if value="{{ m.ai }}" hint-placeholder-val="{{ false }}">
+                <span style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:1px;padding:3px 8px;border-radius:6px;background:rgba(56,212,218,.14);color:#38d4da;">AI</span>
+              </sc-if>
+            </div>
+            <div style="font-family:'Chakra Petch';font-size:19px;font-weight:700;line-height:1.25;">{{ m.name }}</div>
+            <div style="font-size:15.5px;line-height:1.6;color:#aab3c2;text-wrap:pretty;">{{ m.d }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <div style="background:#080b13;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);">
+    <div style="max-width:1200px;margin:0 auto;padding:96px 32px;">
+      <div data-rv="" style="max-width:720px;display:flex;flex-direction:column;gap:16px;">
+        <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.6px;color:#38d4da;">EXACT, OR NOT AT ALL</div>
+        <h2 style="margin:0;font-family:'Chakra Petch';font-size:clamp(32px,4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-1px;text-wrap:balance;">It reports what it can prove.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px;">
+        <sc-for list="{{ guardrails }}" as="g" hint-placeholder-count="6">
+          <div data-rv="" style="display:flex;flex-direction:column;gap:10px;padding:26px 26px 28px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.02);">
+            <div style="font-family:'Chakra Petch';font-size:20px;font-weight:700;line-height:1.25;">{{ g.t }}</div>
+            <div style="font-size:16px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">{{ g.b }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div data-rv="" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:20px;padding:18px 24px;border:1px solid rgba(255,180,77,.32);border-radius:14px;background:rgba(255,180,77,.05);">
+        <span style="font-family:'Chakra Petch';font-size:16px;font-weight:600;color:#ffb44d;">Good to know</span>
+        <span style="flex:1 1 400px;font-size:16px;line-height:1.6;color:#c8d0dd;">Logo matching is exact, so a redrawn or resized copy of your logo is not reported as a logo match. The fake site is still found through its name, its page text and its certificate.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTEGRATIONS -->
+  <div id="output" style="scroll-margin-top:72px;">
+    <div style="max-width:1200px;margin:0 auto;padding:96px 32px;">
+      <div data-rv="" style="max-width:720px;display:flex;flex-direction:column;gap:16px;">
+        <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.6px;color:#38d4da;">GET IT OUT</div>
+        <h2 style="margin:0;font-family:'Chakra Petch';font-size:clamp(32px,4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-1px;text-wrap:balance;">Into the tools you already use.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:48px;">
+        <div data-rv="" style="display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.02);">
+          <div style="font-family:'Chakra Petch';font-size:20px;font-weight:700;line-height:1.25;">Threat feeds</div>
+          <div style="font-size:16px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">Set a minimum confidence and risk, so nothing weak reaches a control that blocks traffic.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;">
+            <span style="font-family:'IBM Plex Mono';font-size:12.5px;padding:5px 11px;border-radius:6px;border:1px solid rgba(255,255,255,.12);color:#c8d0dd;">STIX 2.1</span>
+            <span style="font-family:'IBM Plex Mono';font-size:12.5px;padding:5px 11px;border-radius:6px;border:1px solid rgba(255,255,255,.12);color:#c8d0dd;">MISP</span>
+            <span style="font-family:'IBM Plex Mono';font-size:12.5px;padding:5px 11px;border-radius:6px;border:1px solid rgba(255,255,255,.12);color:#c8d0dd;">CSV</span>
+            <span style="font-family:'IBM Plex Mono';font-size:12.5px;padding:5px 11px;border-radius:6px;border:1px solid rgba(255,255,255,.12);color:#c8d0dd;">JSON</span>
+          </div>
+        </div>
+        <div data-rv="" style="display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.02);">
+          <div style="font-family:'Chakra Petch';font-size:20px;font-weight:700;line-height:1.25;">One-indicator check</div>
+          <div style="font-size:16px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">Ask about one address or domain. Get block, monitor, log or allow, with the reason. Made for SOAR playbooks.</div>
+          <div style="margin-top:4px;padding:12px 14px;border-radius:10px;background:#05070c;border:1px solid rgba(255,255,255,.08);font-family:'IBM Plex Mono';font-size:12.5px;line-height:1.7;color:#aab3c2;overflow-wrap:anywhere;">
+            <div><span style="color:#38d4da;">GET</span> /api/v1/risk/acmebamk-login.com</div>
+            <div>→ <span style="color:#e8eef7;">block</span> · live look-alike with a card form</div>
+          </div>
+        </div>
+        <div data-rv="" style="display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.02);">
+          <div style="font-family:'Chakra Petch';font-size:20px;font-weight:700;line-height:1.25;">An API for each client</div>
+          <div style="font-size:16px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">Every client account gets its own endpoints and keys, and sees only the findings about its own brands and people.</div>
+        </div>
+        <div data-rv="" style="display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px;border:1px solid rgba(56,212,218,.3);border-radius:16px;background:rgba(56,212,218,.05);">
+          <div style="font-family:'Chakra Petch';font-size:20px;font-weight:700;line-height:1.25;">Works with HUNTER</div>
+          <div style="font-size:16px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">CTI feeds HUNTER's threat intelligence. HUNTER checks each indicator, exactly, against your network traffic and attack paths.</div>
+          <a href="./hunter.html" style="margin-top:auto;font-family:'Chakra Petch';font-size:16px;font-weight:600;color:#38d4da;" style-hover="color:#8ff0f4;">Explore HUNTER →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECURITY -->
+  <div id="security" style="scroll-margin-top:72px;background:#080b13;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);">
+    <div style="max-width:1200px;margin:0 auto;padding:96px 32px;">
+      <div data-rv="" style="max-width:720px;display:flex;flex-direction:column;gap:16px;">
+        <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.6px;color:#38d4da;">SECURITY</div>
+        <h2 style="margin:0;font-family:'Chakra Petch';font-size:clamp(32px,4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-1px;text-wrap:balance;">Runs on your servers. Keeps each client apart.</h2>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">Install CTI with Docker or Kubernetes on your own hosts. One engine can serve many clients, each with its own keys and its own view.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px;">
+        <sc-for list="{{ controls }}" as="c" hint-placeholder-count="6">
+          <div data-rv="" style="display:flex;flex-direction:column;gap:10px;padding:26px 26px 28px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.02);">
+            <div style="font-family:'Chakra Petch';font-size:20px;font-weight:700;line-height:1.25;">{{ c.t }}</div>
+            <div style="font-size:16px;line-height:1.65;color:#aab3c2;text-wrap:pretty;">{{ c.b }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div data-rv="" style="margin-top:20px;font-size:15.5px;color:#aab3c2;">SOC 2 and ISO 27001 are on the roadmap. CTI is not certified yet.</div>
+    </div>
+  </div>
+
+  <!-- DEMO -->
+  <div id="demo" style="scroll-margin-top:72px;position:relative;overflow:hidden;">
+    <div style="position:absolute;bottom:-340px;left:50%;transform:translateX(-50%);width:1200px;height:720px;background:radial-gradient(ellipse at center,rgba(56,212,218,.13),transparent 62%);pointer-events:none;"></div>
+    <div style="position:relative;max-width:1200px;margin:0 auto;padding:96px 32px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;">
+      <div data-rv="" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px;">
+        <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.6px;color:#38d4da;">SEE IT ON YOUR BRAND</div>
+        <h2 style="margin:0;font-family:'Chakra Petch';font-size:clamp(34px,4.4vw,52px);line-height:1.08;font-weight:700;letter-spacing:-1.2px;text-wrap:balance;">Name a brand. See what's already out there.</h2>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#aab3c2;max-width:520px;text-wrap:pretty;">Give us a brand and its domains. We run a sweep on the call and go through every live look-alike and the evidence behind it.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+          <sc-for list="{{ demoPoints }}" as="d" hint-placeholder-count="4">
+            <div style="display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.55;color:#c8d0dd;"><span style="font-family:'IBM Plex Mono';color:#4fe39a;">✓</span><span>{{ d }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div data-rv="" style="flex:1 1 400px;max-width:520px;min-width:0;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#0a0e17;padding:32px;">
+        <div style="font-family:'Chakra Petch';font-size:22px;font-weight:700;">Request a demo</div>
+        <div style="font-size:15px;color:#aab3c2;margin-top:4px;">A threat analyst replies within one business day.</div>
+        <form onSubmit="{{ onSubmit }}" style="position:relative;margin:0;">
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;">
+          <label style="display:flex;flex-direction:column;gap:7px;min-width:0;"><span style="font-size:14px;font-weight:500;color:#c8d0dd;">First name</span><input type="text" name="first_name" value="{{ form.first_name }}" onChange="{{ on.first_name }}" placeholder="Alex" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:13px 14px;color:#e8eef7;font-family:'IBM Plex Sans';font-size:16px;outline:none;" style-focus="border-color:#38d4da;"></input></label>
+          <label style="display:flex;flex-direction:column;gap:7px;min-width:0;"><span style="font-size:14px;font-weight:500;color:#c8d0dd;">Last name</span><input type="text" name="last_name" value="{{ form.last_name }}" onChange="{{ on.last_name }}" placeholder="Morgan" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:13px 14px;color:#e8eef7;font-family:'IBM Plex Sans';font-size:16px;outline:none;" style-focus="border-color:#38d4da;"></input></label>
+          <label style="grid-column:span 2;display:flex;flex-direction:column;gap:7px;min-width:0;"><span style="font-size:14px;font-weight:500;color:#c8d0dd;">Work email</span><input type="text" name="email" value="{{ form.email }}" onChange="{{ on.email }}" placeholder="you@company.com" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:13px 14px;color:#e8eef7;font-family:'IBM Plex Sans';font-size:16px;outline:none;" style-focus="border-color:#38d4da;"></input></label>
+          <label style="grid-column:span 2;display:flex;flex-direction:column;gap:7px;min-width:0;"><span style="font-size:14px;font-weight:500;color:#c8d0dd;">Organisation</span><input type="text" name="organization" value="{{ form.organisation }}" onChange="{{ on.organisation }}" placeholder="Your organisation" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:13px 14px;color:#e8eef7;font-family:'IBM Plex Sans';font-size:16px;outline:none;" style-focus="border-color:#38d4da;"></input></label>
+          <label style="grid-column:span 2;display:flex;flex-direction:column;gap:7px;min-width:0;"><span style="font-size:14px;font-weight:500;color:#c8d0dd;">Brand or domain to check <span style="font-weight:400;color:#8b95a8;">(optional)</span></span><input type="text" name="brand_or_domain" value="{{ form.brand_or_domain }}" onChange="{{ on.brand_or_domain }}" placeholder="yourbrand.com" style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:13px 14px;color:#e8eef7;font-family:'IBM Plex Sans';font-size:16px;outline:none;" style-focus="border-color:#38d4da;"></input></label>
+        </div>
+        <div style="margin-top:22px;">
+          <div style="font-size:14px;font-weight:500;color:#c8d0dd;margin-bottom:10px;">What interests you most?</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <sc-for list="{{ interests }}" as="t" hint-placeholder-count="6">
+              <span onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div aria-hidden="true" style="position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden;"><label>Leave this empty<input type="text" name="website" value="{{ form.website }}" onChange="{{ on.website }}"></input></label></div>
+        <button type="submit" disabled="{{ btnDisabled }}" style="width:100%;margin-top:26px;font-family:'Chakra Petch';font-size:16px;font-weight:600;padding:15px;border:none;border-radius:50px;background:#38d4da;color:#04262a;cursor:pointer;opacity:{{ btnOp }};" style-hover="background:#8ff0f4;">{{ submitLabel }}</button>
+        <sc-if value="{{ hasMsg }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="margin-top:14px;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.55;color:{{ msgColor }};background:{{ msgBg }};border:1px solid {{ msgLine }};">{{ msg }}</div>
+        </sc-if>
+        </form>
+        <div style="font-size:13.5px;color:#8b95a8;margin-top:14px;line-height:1.55;">By submitting you agree to our Privacy Notice. We never sell your data or share it with third parties.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="border-top:1px solid rgba(255,255,255,.08);background:#05070c;">
+    <div style="max-width:1200px;margin:0 auto;padding:56px 32px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <a href="./" aria-label="Back to Ichneutic" style="display:block;width:fit-content;">{{ brandFoot }}</a>
+        <div style="font-size:15px;color:#aab3c2;line-height:1.6;max-width:280px;">Threat intelligence that shows its evidence.</div>
+      </div>
+      <sc-for list="{{ footer }}" as="col" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="font-family:'IBM Plex Mono';font-size:12px;letter-spacing:1.4px;color:#8b95a8;margin-bottom:4px;">{{ col.h }}</div>
+          <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
+            <a href="{{ it.href }}" style="font-size:15px;color:#aab3c2;" style-hover="color:#38d4da;">{{ it.t }}</a>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div style="max-width:1200px;margin:0 auto;padding:20px 32px 40px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font-size:14px;color:#8b95a8;">
+      <span>© 2026 Ichneutic</span>
+      <span style="flex:1;"></span>
+      <a href="#" style="color:#aab3c2;" style-hover="color:#38d4da;">Privacy notice</a>
+      <a href="#" style="color:#aab3c2;" style-hover="color:#38d4da;">Cookie notice</a>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { interest: 'Brand protection', sent: false, sending: false, msg: '', msgOk: false, signedIn: false, fStep: 0,
+    form: { first_name: '', last_name: '', email: '', organisation: '', brand_or_domain: '', website: '' } };
+  findRef = React.createRef();
+  STEPS = 7;
+
+  startFind() {
+    clearInterval(this._fi);
+    this.setState({ fStep: 0 });
+    this._fi = setInterval(() => this.setState(s => {
+      if (s.fStep > this.STEPS) { clearInterval(this._fi); return null; }
+      return { fStep: s.fStep + 1 };
+    }), 1100);
+  }
+
+  componentDidMount() {
+    const io = new IntersectionObserver((es) => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    const scan = () => document.querySelectorAll('[data-rv]:not(.rv-in)').forEach((n, i) => {
+      n.style.transitionDelay = (Math.min(i % 6, 5) * 50) + 'ms'; io.observe(n);
+    });
+    scan();
+    this._t = setTimeout(scan, 900);
+    this._io = io;
+    this._scan = scan;
+    this._mo = new MutationObserver(() => { clearTimeout(this._mt); this._mt = setTimeout(scan, 60); });
+    this._mo.observe(document.body, { childList: true, subtree: true });
+    this._t2 = setTimeout(() => document.querySelectorAll('[data-rv]:not(.rv-in)').forEach(n => n.classList.add('rv-in')), 2500);
+    this.watchAuth();
+    if (this.findRef.current) {
+      this._fio = new IntersectionObserver((es) => {
+        if (es.some(e => e.isIntersecting)) { this._fio.disconnect(); this.startFind(); }
+      }, { threshold: 0.2 });
+      this._fio.observe(this.findRef.current);
+    }
+  }
+
+  watchAuth() {
+    const t0 = Date.now();
+    const tick = () => {
+      const A = window.IchAuth;
+      if (A) { A.session().then(s => this.setState({ signedIn: !!s })); this._unsub = A.onChange(s => this.setState({ signedIn: !!s })); return; }
+      if (Date.now() - t0 < 15000) this._wa = setTimeout(tick, 60);
+    };
+    tick();
+  }
+
+  // Saved in Supabase and emailed by the demo-request function (see ichneutic-auth.js).
+  async submitDemo(e, product) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (this.state.sending || this.state.sent) return;
+    const f = this.state.form;
+    const need = [['first_name', 'first name'], ['last_name', 'last name'], ['email', 'work email'], ['organisation', 'organisation']].filter(([k]) => !String(f[k] || '').trim()).map(x => x[1]);
+    if (need.length) return this.setState({ msg: 'Please add your ' + need.join(', ') + '.', msgOk: false });
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return this.setState({ msg: 'That email address does not look right.', msgOk: false });
+    const A = window.IchAuth;
+    if (!A) return this.setState({ msg: 'The form is still loading. Try again in a moment.', msgOk: false });
+    this.setState({ sending: true, msg: '' });
+    const r = await A.requestDemo({ product, first_name: f.first_name.trim(), last_name: f.last_name.trim(), email: f.email.trim(),
+      organisation: f.organisation.trim(), brand_or_domain: f.brand_or_domain.trim(), interest: this.state.interest, website: f.website, page: location.href });
+    this.setState({ sending: false, sent: r.ok, msgOk: r.ok,
+      msg: r.ok ? 'Thanks, ' + f.first_name.trim() + '. Your request is saved' + (r.emailed ? ', and a copy is on its way to your inbox' : '') + '. We will reply within one business day.' : r.error });
+  }
+
+  formHandlers() {
+    if (this._on) return this._on;
+    this._on = {};
+    ['first_name', 'last_name', 'email', 'organisation', 'brand_or_domain', 'website'].forEach(k => {
+      this._on[k] = e => { const v = e.target.value; this.setState(s => ({ form: { ...s.form, [k]: v }, msg: s.sent ? s.msg : '' })); };
+    });
+    return this._on;
+  }
+
+  componentDidUpdate() { if (this._scan) this._scan(); }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._t2); clearTimeout(this._mt); if (this._mo) this._mo.disconnect(); clearInterval(this._fi); if (this._io) this._io.disconnect(); if (this._fio) this._fio.disconnect(); clearTimeout(this._wa); if (this._unsub) this._unsub(); }
+
+  // Same Ichneutic mark as the HUNTER page and the platform.
+  shapes(w) {
+    const r = 0.5769, top = 3.25, px = 12, py = 14.83;
+    const pts = a => a.map(p => p[0].toFixed(3) + ',' + p[1].toFixed(3)).join(' ');
+    const arm = y => [px - (py - y) * r, y];
+    const dbl = s => { const o = [0.866 * w[2] * s, -0.5 * w[2] * s]; return [arm(5.3), arm(12.1)].map(p => [p[0] + o[0], p[1] + o[1]]); };
+    return [
+      { tag: 'polygon', w: w[0], points: pts([[1.875, top], [22.125, top], [12, 20.8]]) },
+      { tag: 'polyline', w: w[1], points: pts([[px + (py - top) * r, top], [px, py], arm(py - 1.4)]) },
+      { tag: 'polyline', w: w[2], points: pts(dbl(-1)) },
+      { tag: 'polyline', w: w[2], points: pts(dbl(1)) }];
+  }
+
+  brand(S, fs) {
+    this._brand = this._brand || {};
+    if (this._brand[S]) return this._brand[S];
+    const h = React.createElement;
+    const J = { fill: 'none', strokeLinejoin: 'miter', strokeLinecap: 'butt' };
+    const sh = this.shapes([1.5, 1, 0.55]);
+    const mark = h('svg', { key: 'm', 'aria-hidden': 'true', width: S, height: S, viewBox: '0 0 24 24', style: { flex: 'none', display: 'block', animation: 'hunterTurn 5s linear infinite', transformOrigin: '50% 50%' } },
+      ...sh.map((s, i) => h(s.tag, { ...J, key: 's' + i, points: s.points, transform: 'translate(.45 .45)', stroke: '#16120e', strokeWidth: s.w })),
+      ...sh.map((s, i) => h(s.tag, { ...J, key: 'l' + i, points: s.points, stroke: '#9a9493', strokeWidth: s.w })));
+    const shine = { backgroundImage: 'linear-gradient(100deg,#a8a29f 0%,#cfc9c3 38%,#fffaf2 47%,#ffffff 50%,#fffaf2 53%,#cfc9c3 62%,#a8a29f 100%)', backgroundSize: '300% 100%', backgroundRepeat: 'no-repeat', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', animation: 'ichShine 4.5s ease-in-out infinite' };
+    const el = h('div', { style: { display: 'flex', alignItems: 'center', gap: '11px' } }, mark,
+      h('div', { key: 'w', style: { display: 'flex', alignItems: 'baseline', gap: '8px' } },
+        h('span', { key: 'h', style: { ...shine, fontFamily: 'Chakra Petch', fontSize: fs + 'px', fontWeight: 700, letterSpacing: '3px', lineHeight: 1 } }, 'CTI'),
+        h('span', { key: 'b', style: { fontFamily: 'IBM Plex Mono', fontSize: Math.round(fs * 0.58) + 'px', letterSpacing: '.5px', color: '#b9b3ad', whiteSpace: 'nowrap' } }, 'by ', h('span', { key: 'i', style: shine }, 'Ichneutic'))));
+    this._brand[S] = el;
+    return el;
+  }
+
+  renderVals() {
+    const C = { cy: '#38d4da', red: '#ff5d6c', amb: '#ffb44d', ok: '#4fe39a', dim: '#8b95a8', silver: '#b9b3ad' };
+
+    const k = this.state.fStep, N = this.STEPS;
+    const findSteps = [
+      { think: 'Work out what a fake would be called', tool: 'brand_sweep', result: '312 look-alike names across 6 domain zones', rc: '#aab3c2' },
+      { think: 'Ask DNS which of them exist', tool: 'dns_records', result: '9 are live, 4 are registered and parked', rc: C.amb },
+      { think: 'Open the live pages as a visitor would', tool: 'page_capture', result: 'acmebamk-login.com shows a sign-in page', rc: C.amb },
+      { think: 'Look for the AcmeBank logo', tool: 'logo_detect', result: 'The logo was resized, so it is not counted as a match', rc: C.dim },
+      { think: 'Read the text in the page image', tool: 'wordmark', result: '"AcmeBank" read exactly, above a card number and code form', rc: C.red },
+      { think: 'Read the site\'s certificate', tool: 'tls', result: 'Free, 2 days old, same serial as acmeb4nk-verify.com', rc: C.amb },
+      { think: 'Check who registered it, and when', tool: 'rdap', result: 'Registered 3 days ago, owner\'s name hidden', rc: C.amb }
+    ].map((st, i) => ({ ...st, n: String(i + 1).padStart(2, '0'), op: i < k ? 1 : 0, ty: i < k ? '0' : '8px' }));
+    const findStatus = k === 0 ? 'READY' : (k <= N ? 'STEP ' + Math.min(k, N) + ' OF ' + N : 'FINISHED IN ' + N + ' STEPS');
+    const findChain = [
+      { node: 'acmebamk-login.com', d: 'One letter changed (n → m), plus the word "login"', c: C.amb },
+      { node: 'Sign-in page', d: 'Asks for a card number and a one-time code', c: C.red },
+      { node: 'AcmeBank', d: 'Your name, read exactly in the page image', c: C.red },
+      { node: 'acmeb4nk-verify.com', d: 'Same certificate, so most likely the same operator', c: C.amb }
+    ];
+    const findRecs = ['Block both domains through your feed (STIX or MISP)', 'Request a takedown, with the screenshot and certificate attached', 'Keep watching the 4 parked names'];
+    const findSignals = ['One-letter change', 'Lure word: login', 'Card and code form', 'Exact wordmark', 'Shared certificate'];
+
+    const heroPoints = ['Exact matches only, never "similar"', 'Every score explained', 'Runs on your servers'];
+
+    const steps = [
+      { n: '01', title: 'Tell it what to protect', body: 'Your brands, domains, executives, mailboxes and card ranges. Saving the list starts a search straight away.' },
+      { n: '02', title: 'It keeps watching', body: 'Collectors check the open web, the dark web, certificate logs, DNS, app stores, public code and card shops every 10 minutes.' },
+      { n: '03', title: 'You get the proof', body: 'Each finding shows what was found, where, and why it scored as it did. Send it to your SIEM or SOAR, or export it.' }
+    ];
+
+    const tag = (by) => by === 'PREDICTED' ? { bc: C.cy, bb: 'rgba(56,212,218,.12)' } : by === 'OURS' ? { bc: C.silver, bb: 'rgba(185,179,173,.12)' } : { bc: '#c8d0dd', bb: 'rgba(255,255,255,.07)' };
+    const sevC = { HIGH: C.red, MED: C.amb, INFO: C.dim };
+    const row = (name, by, state, why, sev) => ({ name, by, state, why, sev, sc: sevC[sev], ...tag(by) });
+    const brandGroups = [
+      { h: 'FINDINGS · 3', note: 'A live name plus a second sign', rows: [
+        row('acmebamk-login.com', 'PREDICTED', 'live', 'Sign-in page asking for a card and a code', 'HIGH'),
+        row('acmeb4nk-verify.com', 'PREDICTED', 'live', 'Same certificate as acmebamk-login.com', 'HIGH'),
+        row('AcmeBank Secure · Android', 'OBSERVED', 'app store', 'Uses your name, published by someone else', 'MED')] },
+      { h: 'CANDIDATES · 2', note: 'No second sign yet, so do not act', rows: [
+        row('acmebank.info', 'PREDICTED', 'parked', 'Bought and parked, not serving yet', 'INFO'),
+        row('acmebanc.com', 'PREDICTED', 'live', 'Live, but nothing about you on the page', 'INFO')] },
+      { h: 'YOURS · 1', note: 'Your own domains stay in view', rows: [
+        row('acmebank.co.uk', 'OURS', 'live', 'Registered to you', 'INFO')] }
+    ];
+
+    const channels = [
+      { n: 'Open web', items: ['CISA exploited list', 'AlienVault OTX', 'URLhaus', 'Shodan', 'Security blogs', 'Web search'] },
+      { n: 'Dark web', items: ['Forums', 'Telegram, with images', 'Breach dumps', 'Paste sites'], note: 'Reached only through a gateway you authorise, or the built-in Tor you switch on.' },
+      { n: 'Infrastructure', items: ['Certificate logs', 'WHOIS / RDAP', 'DNS and passive DNS', 'App stores', 'Public code', 'Page capture', 'Brand sweep'] },
+      { n: 'Financial', items: ['Card shops', 'Skimmer logs', 'BIN dumps'], note: 'Full card numbers are never stored.' }
+    ].map(c => ({ ...c, hasNote: !!c.note, note: c.note || '' }));
+
+    const langs = [
+      { v: '30', t: 'languages of phishing words' },
+      { v: '15', t: 'writing systems recognised' },
+      { v: '24', t: 'languages read from images' }
+    ];
+
+    const pages = [
+      { name: 'Threat', d: 'Actors, malware, vulnerabilities and indicators, plus early warning when your peers or sector are targeted.' },
+      { name: 'Brand', d: 'Look-alike domains, fake apps and misuse of your name, with screenshots, certificates and registration details.' },
+      { name: 'Identity', d: 'Leaked credentials and secrets, exposed internal hostnames, and people pretending to be your executives.' },
+      { name: 'Fraud', d: 'Card listings that match your card ranges, checked for credibility and linked to known groups.' },
+      { name: 'One page per thing', d: 'Every domain, address, actor or card range has its own page: risk, findings, evidence and a timeline.' },
+      { name: 'Ask in plain words', d: 'The answer is found in the graph first. A model you choose only words it and cites what it used.', ai: true }
+    ].map((m, i) => ({ ...m, ai: !!m.ai, n: String(i + 1).padStart(2, '0') }));
+
+    const guardrails = [
+      { t: 'Exact matches only', b: 'A logo counts only when it appears pixel for pixel. There is no similarity score and no threshold to tune.' },
+      { t: 'A live name is not a finding', b: 'A look-alike also needs a second sign: your brand on the page, or a form asking for passwords, cards or codes.' },
+      { t: 'Every score explained', b: 'Each risk score lists what added to it, and which linked records passed risk on to it.' },
+      { t: 'Sample data is labelled', b: 'Pages say DEMO DATA, a demo percentage, or REAL SOURCES, so a sample is never mistaken for a finding.' },
+      { t: 'Careful with attacker sites', b: 'Visiting a suspect page is off until you turn it on, and it can never be pointed back into your own network.' },
+      { t: 'Careful with personal data', b: 'Cards are kept as range, last four and a salted hash. Executive photos are kept as fingerprints, not images.' }
+    ];
+
+    const controls = [
+      { t: 'Keys for each client', b: 'Each client gets its own keys, with a role, an address allow-list, a rate limit and an expiry date.' },
+      { t: 'Each client sees only its own', b: 'Findings are matched to a client\'s brands and people exactly. No client sees another\'s.' },
+      { t: 'Nothing lost on restart', b: 'The graph, findings and analysts\' comments are saved, so a restart costs at most the current cycle.' },
+      { t: 'Dark web on your terms', b: 'Hidden services are reached only through a gateway you authorise, or the built-in Tor you switch on.' },
+      { t: 'One admin console', b: 'Accounts, keys, roles, collectors and an audit trail of every change, in one place.' }
+    ];
+
+    const demoPoints = [
+      'A sweep of your brand\'s look-alike names, live on the call',
+      'Each hit with its page, certificate and registration',
+      'What it can watch on the dark web, and what needs your authorisation',
+      'What is built, what is not yet, and how a design-partner pilot works'
+    ];
+
+    const interests = ['Brand protection', 'Executive protection', 'Dark web', 'Payment fraud', 'Threat feeds', 'Design partner'].map(label => {
+      const on = this.state.interest === label;
+      return {
+        label, onClick: () => this.setState({ interest: label }),
+        style: `font-size:14.5px;padding:8px 15px;border-radius:50px;cursor:pointer;border:1px solid ${on ? 'rgba(56,212,218,.6)' : 'rgba(255,255,255,.14)'};background:${on ? 'rgba(56,212,218,.13)' : 'transparent'};color:${on ? '#38d4da' : '#aab3c2'};`
+      };
+    });
+
+    const footer = [
+      { h: 'CTI', items: [{ t: 'Example finding', href: '#finding' }, { t: 'Brand protection', href: '#brand' }, { t: 'Sources', href: '#sources' }, { t: 'Integrations', href: '#output' }] },
+      { h: 'ICHNEUTIC', items: [{ t: 'Home', href: './' }, { t: 'HUNTER', href: './hunter.html' }, { t: 'Documentation', href: './docs.html' }, { t: 'Training', href: './training.html' }, { t: 'Sign in', href: './account.html' }] },
+      { h: 'COMPANY', items: [{ t: 'Security', href: '#security' }, { t: 'Careers', href: '#' }, { t: 'Contact', href: '#demo' }] }
+    ];
+
+    return {
+      brandNav: this.brand(30, 19), brandFoot: this.brand(26, 17),
+      heroPoints, findRef: this.findRef, findSteps, findStatus, finalOp: k > N ? 1 : 0.18,
+      findChain, findRecs, findSignals, replay: () => this.startFind(),
+      steps, brandGroups, channels, langs, pages, guardrails, controls, demoPoints, interests, footer,
+      pickPartner: () => this.setState({ interest: 'Design partner' }),
+      form: this.state.form, on: this.formHandlers(),
+      onSubmit: e => this.submitDemo(e, 'CTI'),
+      btnDisabled: this.state.sending || this.state.sent, btnOp: this.state.sending ? 0.6 : 1,
+      submitLabel: this.state.sending ? 'Sending…' : (this.state.sent ? 'Request sent' : 'Request a demo →'),
+      hasMsg: !!this.state.msg, msg: this.state.msg,
+      msgColor: this.state.msgOk ? '#4fe39a' : '#ffb44d', msgBg: this.state.msgOk ? 'rgba(79,227,154,.07)' : 'rgba(255,180,77,.07)', msgLine: this.state.msgOk ? 'rgba(79,227,154,.3)' : 'rgba(255,180,77,.35)',
+      signInLabel: this.state.signedIn ? 'My account' : 'Sign in'
+    };
+  }
+}
+
+</script>
+</body>
+</html>
