@@ -132,7 +132,7 @@
       if (!(await ready)) return notReady();
       var r = await client.functions.invoke('demo-request', { body: payload });
       if (r.error) {
-        var msg = 'Your request could not be sent. Please try again, or email demo@ichneutic.com.';
+        var msg = 'Your request could not be sent. Please try again, or email demo@ichneutic.co.uk.';
         try { var j = await r.error.context.json(); if (j && j.error) msg = j.error; } catch (e) { /* keep default */ }
         return { ok: false, error: msg };
       }
