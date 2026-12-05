@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<title>Ichneutic · Cyber defence and research</title>
+<script src="./ichneutic-auth.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#05070c;}
+  a{color:#38d4da;text-decoration:none;}
+  a:hover{color:#8ff0f4;}
+  @keyframes ichShine{0%{background-position:100% 0;}55%{background-position:0% 0;}100%{background-position:0% 0;}}
+  @keyframes hunterTurn{from{transform:perspective(120px) rotateY(0deg);}to{transform:perspective(120px) rotateY(360deg);}}
+</style>
+</helmet>
+
+<div style="position:relative;background:#05070c;color:#e8eef7;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 65% at 50% 47%,#0c1622 0%,#070a11 55%,#05070c 100%);">
+    {{ scene }}
+  </div>
+  <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 36% 25% at 50% 47%,rgba(5,7,12,.72),rgba(5,7,12,0) 100%);"></div>
+  <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 82% 80% at 50% 48%,rgba(2,3,6,0) 46%,rgba(2,3,6,.86) 100%);"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:150px;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,12,.75),rgba(5,7,12,0));"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:220px;pointer-events:none;background:linear-gradient(0deg,rgba(5,7,12,.88),rgba(5,7,12,0));"></div>
+
+  <div style="position:relative;width:100%;padding:0 clamp(24px,4.5vw,56px);height:76px;flex:none;display:flex;align-items:center;gap:24px;">
+    <span style="flex:1;"></span>
+    <div style="display:flex;align-items:center;gap:clamp(16px,2vw,26px);font-family:'Chakra Petch';font-size:15px;font-weight:500;">
+      <a href="./docs.html" style="color:#c8d0dd;" style-hover="color:#ffffff;">Docs</a>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <a href="./training.html" style="color:#c8d0dd;" style-hover="color:#ffffff;">Training</a>
+      </sc-if>
+      <a href="./account.html" style="padding:8px 18px;border-radius:50px;border:1px solid rgba(255,255,255,.24);background:rgba(5,7,12,.4);color:#e8eef7;white-space:nowrap;" style-hover="border-color:#38d4da;color:#38d4da;">{{ signInLabel }}</a>
+    </div>
+  </div>
+
+  <div style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(30px,5.5vh,60px);padding:24px 24px 36px;text-align:center;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,18px);">
+      {{ lockup }}
+      <div style="font-family:'Chakra Petch';font-size:clamp(12px,1.3vw,18px);font-weight:600;letter-spacing:.42em;padding-left:.42em;color:#cfc9c3;">CYBER DEFENCE &amp; RESEARCH</div>
+      <p style="margin:6px 0 0;max-width:640px;font-size:clamp(16px,1.45vw,21px);line-height:1.55;color:#c8d0dd;text-wrap:balance;">We follow the trail attackers leave, inside your network and beyond it.</p>
+    </div>
+
+    <div style="width:100%;max-width:720px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
+      <a href="./hunter.html" aria-label="Discover HUNTER, AI threat hunting" style="flex:1 1 260px;max-width:340px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-radius:12px;border:none;background:transparent;color:#e8eef7;transition:background .2s ease,color .2s ease,transform .2s ease;" style-hover="background:#38d4da;color:#04262a;transform:translateY(-2px);">
+        <span style="display:flex;flex-direction:column;gap:3px;text-align:left;min-width:0;">
+          <span style="font-family:'Chakra Petch';font-size:23px;font-weight:700;letter-spacing:.14em;line-height:1.05;">HUNTER</span>
+          <span style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.12em;opacity:.8;">AI THREAT HUNTING</span>
+        </span>
+        <span style="flex:none;font-family:'Chakra Petch';font-size:16px;font-weight:600;">Discover →</span>
+      </a>
+      <a href="./cti.html" aria-label="Discover CTI, cyber threat intelligence" style="flex:1 1 260px;max-width:340px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-radius:12px;border:none;background:transparent;color:#e8eef7;transition:background .2s ease,color .2s ease,transform .2s ease;" style-hover="background:#38d4da;color:#04262a;transform:translateY(-2px);">
+        <span style="display:flex;flex-direction:column;gap:3px;text-align:left;min-width:0;">
+          <span style="font-family:'Chakra Petch';font-size:23px;font-weight:700;letter-spacing:.14em;line-height:1.05;">CTI</span>
+          <span style="font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.12em;opacity:.8;">THREAT INTELLIGENCE</span>
+        </span>
+        <span style="flex:none;font-family:'Chakra Petch';font-size:16px;font-weight:600;">Discover →</span>
+      </a>
+    </div>
+  </div>
+
+  <div style="position:relative;flex:none;width:100%;padding:14px clamp(24px,4.5vw,56px) 26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font-size:14px;color:#8b95a8;">
+    <sc-if value="{{ hud }}" hint-placeholder-val="{{ true }}">
+      <span style="display:flex;align-items:center;gap:9px;font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.18em;color:#8b95a8;"><span style="width:6px;height:6px;border-radius:50%;background:#38d4da;box-shadow:0 0 8px rgba(56,212,218,.8);"></span>ICHNEUTIC RESEARCH · UTC {{ clock }}</span>
+    </sc-if>
+    <span style="flex:1;"></span>
+    <span>© 2026 Ichneutic</span>
+    <a href="#" style="color:#aab3c2;" style-hover="color:#38d4da;">Privacy notice</a>
+    <a href="#" style="color:#aab3c2;" style-hover="color:#38d4da;">Cookie notice</a>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Scene&quot;},&quot;grain&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Scene&quot;},&quot;hud&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Scene&quot;}}">
+class Component extends DCLogic {
+  state = { signedIn: false, clock: '--:--:--', wide: true };
+
+  componentDidMount() {
+    const t0 = Date.now();
+    const tick = () => {
+      const A = window.IchAuth;
+      if (A) { A.session().then(s => this.setState({ signedIn: !!s })); this._unsub = A.onChange(s => this.setState({ signedIn: !!s })); return; }
+      if (Date.now() - t0 < 15000) this._wa = setTimeout(tick, 60);
+    };
+    tick();
+    const upd = () => this.setState({ clock: new Date().toISOString().slice(11, 19) });
+    upd();
+    this._ci = setInterval(upd, 1000);
+    this._onResize = () => { const w = window.innerWidth >= 560; if (w !== this.state.wide) this.setState({ wide: w }); };
+    this._onResize();
+    window.addEventListener('resize', this._onResize);
+  }
+
+  componentDidUpdate(pp) {
+    const m = p => [p.motion ?? true, p.grain ?? true].join();
+    if (m(pp) !== m(this.props) && this._cv) this.restart();
+  }
+
+  componentWillUnmount() { clearTimeout(this._wa); clearInterval(this._ci); window.removeEventListener('resize', this._onResize); if (this._unsub) this._unsub(); this.stop(); if (this._ro) this._ro.disconnect(); }
+
+  moving() {
+    if (this._reduce === undefined) this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    return (this.props.motion ?? true) && !this._reduce;
+  }
+
+  // ---- The scene: a slowly turning network filling the page; a trail is followed hop by hop to what it was looking for.
+  canvasRef = el => {
+    if (el) return this.mountScene(el);
+    this.stop(); if (this._ro) this._ro.disconnect(); this._cv = null;
+  };
+
+  mountScene(el) {
+    this._cv = el; this._ctx = el.getContext('2d'); this._gp = null;
+    if (!this._P) this.buildGraph();
+    const fit = () => {
+      const r = el.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 1.5);
+      el.width = Math.max(1, Math.round(r.width * d)); el.height = Math.max(1, Math.round(r.height * d)); this._dpr = d; this._gp = null;
+      if (!this._raf) this.draw(this._lastT || 0);
+    };
+    fit();
+    if (window.ResizeObserver) { this._ro = new ResizeObserver(fit); this._ro.observe(el); }
+    this.restart();
+  }
+
+  restart() {
+    this.stop();
+    const start = performance.now() - (this._lastT || 0) * 1000;
+    if (!this.moving()) { this._tr = null; return this.draw(this._lastT || 0); }
+    const loop = ts => { this._lastT = (ts - start) / 1000; this.draw(this._lastT); this._raf = requestAnimationFrame(loop); };
+    this._raf = requestAnimationFrame(loop);
+  }
+
+  stop() { if (this._raf) cancelAnimationFrame(this._raf); this._raf = null; }
+
+  buildGraph() {
+    let seed = 20261203;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const N = 260, P = [], ga = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(Math.max(0, 1 - y * y)), th = ga * i, rr = 0.66 + rnd() * 0.38;
+      P.push({ x: Math.cos(th) * r * rr, y: y * rr, z: Math.sin(th) * r * rr, s: 0.7 + rnd() * 1.3, tw: rnd() < 0.08 });
+    }
+    const nb = P.map(() => []), E = [];
+    for (let i = 0; i < N; i++) {
+      const d = [];
+      for (let j = 0; j < N; j++) if (j !== i) { const a = P[i], b = P[j]; d.push([(a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2, j]); }
+      d.sort((p, q) => p[0] - q[0]);
+      for (let m = 0; m < 3; m++) { const j = d[m][1]; if (!nb[i].includes(j)) { nb[i].push(j); nb[j].push(i); E.push([i, j]); } }
+    }
+    const S = [];
+    for (let i = 0; i < 280; i++) S.push({ x: rnd(), y: rnd(), a: 0.07 + rnd() * 0.22, p: rnd() * 6.28 });
+    this._P = P; this._nb = nb; this._E = E; this._S = S;
+    this._X = new Float32Array(N); this._Y = new Float32Array(N); this._D = new Float32Array(N); this._F = new Float32Array(N);
+    const g = document.createElement('canvas'); g.width = g.height = 128;
+    const gx = g.getContext('2d'), im = gx.createImageData(128, 128);
+    for (let k = 0; k < im.data.length; k += 4) { const v = Math.floor(rnd() * 255); im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; }
+    gx.putImageData(im, 0, 0);
+    this._grain = g;
+  }
+
+  newTrace(t) {
+    const N = this._P.length, D = this._D, nb = this._nb, front = [];
+    for (let i = 0; i < N; i++) if (D[i] > 0.62) front.push(i);
+    let cur = front.length ? front[Math.floor(Math.random() * front.length)] : 0;
+    const path = [cur], len = 6 + Math.floor(Math.random() * 3);
+    while (path.length < len) {
+      const opts = nb[cur].filter(n => !path.includes(n));
+      if (!opts.length) break;
+      opts.sort((a, b) => D[b] - D[a]);
+      cur = opts[Math.random() < 0.7 ? 0 : Math.floor(Math.random() * opts.length)];
+      path.push(cur);
+    }
+    const hop = 0.42, travel = (path.length - 1) * hop;
+    return { path, t0: t, hop, travel, flash: 1.7, fade: 1.1, end: travel + 1.7 + 1.1 + 0.6 };
+  }
+
+  draw(t) {
+    const cv = this._cv, ctx = this._ctx;
+    if (!cv || !ctx || !this._P) return;
+    const still = !this.moving(), W = cv.width, H = cv.height, dpr = this._dpr || 1;
+    const P = this._P, N = P.length, X = this._X, Y = this._Y, D = this._D, F = this._F;
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, H);
+
+    for (const s of this._S) {
+      const a = s.a * (still ? 1 : 0.65 + 0.35 * Math.sin(t * 0.8 + s.p));
+      ctx.fillStyle = 'rgba(200,215,225,' + a.toFixed(3) + ')';
+      ctx.fillRect(s.x * W, s.y * H, dpr, dpr);
+    }
+
+    const rot = 0.6 + (still ? 0 : t * 0.05), tilt = 0.36 + (still ? 0 : Math.sin(t * 0.045) * 0.07);
+    const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+    // Sized to the page: big on a wide screen, the full width on a phone.
+    const R = Math.min(Math.max(W, H) * 0.3, Math.min(W * 0.52, H * 0.5));
+    const cx = W / 2 + (still ? 0 : Math.sin(t * 0.06) * W * 0.01), cy = H * 0.48;
+    for (let i = 0; i < N; i++) {
+      const p = P[i], x1 = p.x * cr + p.z * sr, z1 = -p.x * sr + p.z * cr, y2 = p.y * ct - z1 * st, z2 = p.y * st + z1 * ct, f = 2.6 / (2.6 + z2);
+      X[i] = cx + x1 * f * R; Y[i] = cy + y2 * f * R; D[i] = Math.max(0, Math.min(1, (1 - z2) / 2)); F[i] = f;
+    }
+
+    const B = [[], [], [], [], []];
+    for (const [a, b] of this._E) B[Math.min(4, Math.floor(((D[a] + D[b]) / 2) * 5))].push(a, b);
+    ctx.lineWidth = dpr;
+    B.forEach((list, k) => {
+      if (!list.length) return;
+      ctx.strokeStyle = 'rgba(150,195,210,' + (0.03 + 0.2 * Math.pow((k + 0.5) / 5, 2)).toFixed(3) + ')';
+      ctx.beginPath();
+      for (let m = 0; m < list.length; m += 2) { ctx.moveTo(X[list[m]], Y[list[m]]); ctx.lineTo(X[list[m + 1]], Y[list[m + 1]]); }
+      ctx.stroke();
+    });
+    const ns = Math.max(1, R / 330);
+    for (let i = 0; i < N; i++) {
+      let a = 0.16 + 0.7 * Math.pow(D[i], 1.6);
+      if (P[i].tw && !still) a = Math.min(1, a * (0.7 + 0.6 * Math.max(0, Math.sin(t * 1.7 + i))));
+      ctx.fillStyle = 'rgba(205,225,232,' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(X[i], Y[i], P[i].s * F[i] * dpr * 1.05 * ns, 0, 6.2832); ctx.fill();
+    }
+
+    if (still) { if (!this._trStill) this._trStill = this.newTrace(0); }
+    else if (!this._tr || t - this._tr.t0 > this._tr.end || t < this._tr.t0) this._tr = this.newTrace(t);
+    const tr = still ? this._trStill : this._tr;
+    if (tr) this.drawTrace(ctx, tr, still ? 0 : t - tr.t0, still, dpr);
+
+    if (!still) {
+      const band = H * 0.16, y = ((t % 10) / 10) * (H + band * 2) - band;
+      const g = ctx.createLinearGradient(0, y - band, 0, y + band);
+      g.addColorStop(0, 'rgba(56,212,218,0)'); g.addColorStop(0.5, 'rgba(56,212,218,.04)'); g.addColorStop(1, 'rgba(56,212,218,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, y - band, W, band * 2);
+    }
+    if ((this.props.grain ?? true) && this._grain) {
+      if (!this._gp) this._gp = ctx.createPattern(this._grain, 'repeat');
+      const ox = still ? 0 : Math.floor(Math.random() * 128), oy = still ? 0 : Math.floor(Math.random() * 128);
+      ctx.save(); ctx.globalAlpha = 0.05; ctx.translate(-ox, -oy); ctx.fillStyle = this._gp; ctx.fillRect(ox, oy, W, H); ctx.restore();
+    }
+  }
+
+  drawTrace(ctx, tr, age, still, dpr) {
+    const X = this._X, Y = this._Y, path = tr.path, n = path.length;
+    const prog = still ? n - 1 : Math.min(age / tr.hop, n - 1);
+    const fa = still ? 1 : (age < tr.travel + tr.flash ? 1 : Math.max(0, 1 - (age - tr.travel - tr.flash) / tr.fade));
+    if (fa <= 0) return;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    let hx = X[path[0]], hy = Y[path[0]];
+    for (let k = 0; k < Math.ceil(prog) && k < n - 1; k++) {
+      const a = path[k], b = path[k + 1], fr = Math.min(1, prog - k);
+      const x2 = X[a] + (X[b] - X[a]) * fr, y2 = Y[a] + (Y[b] - Y[a]) * fr;
+      ctx.strokeStyle = 'rgba(56,212,218,' + (0.16 * fa).toFixed(3) + ')'; ctx.lineWidth = 7 * dpr;
+      ctx.beginPath(); ctx.moveTo(X[a], Y[a]); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(120,232,238,' + (0.9 * fa).toFixed(3) + ')'; ctx.lineWidth = 1.6 * dpr;
+      ctx.beginPath(); ctx.moveTo(X[a], Y[a]); ctx.lineTo(x2, y2); ctx.stroke();
+      hx = x2; hy = y2;
+    }
+    const done = prog >= n - 1, seen = Math.min(n, Math.floor(prog) + 1) - (done ? 1 : 0);
+    ctx.lineWidth = 1.2 * dpr;
+    ctx.strokeStyle = 'rgba(56,212,218,' + (0.85 * fa).toFixed(3) + ')';
+    for (let k = 0; k < seen; k++) { ctx.beginPath(); ctx.arc(X[path[k]], Y[path[k]], 4.5 * dpr, 0, 6.2832); ctx.stroke(); }
+    if (!done) {
+      ctx.fillStyle = 'rgba(56,212,218,.22)'; ctx.beginPath(); ctx.arc(hx, hy, 9 * dpr, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#c9fbfd'; ctx.beginPath(); ctx.arc(hx, hy, 2.6 * dpr, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    if (done) {
+      const e = still ? 1 : Math.min(1, (age - tr.travel) / tr.flash), lx = X[path[n - 1]], ly = Y[path[n - 1]];
+      if (!still) for (const off of [0, 0.35]) {
+        const q = Math.max(0, Math.min(1, (e - off) / (1 - off)));
+        if (q > 0 && q < 1) {
+          ctx.strokeStyle = 'rgba(255,93,108,' + ((1 - q) * 0.9 * fa).toFixed(3) + ')'; ctx.lineWidth = 1.4 * dpr;
+          ctx.beginPath(); ctx.arc(lx, ly, (6 + 34 * q) * dpr, 0, 6.2832); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = 'rgba(255,93,108,' + fa.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(lx, ly, 3.6 * dpr, 0, 6.2832); ctx.fill();
+      ctx.font = '500 ' + Math.round(11 * dpr) + "px 'IBM Plex Mono', monospace";
+      if ('letterSpacing' in ctx) ctx.letterSpacing = (1.5 * dpr) + 'px';
+      ctx.fillStyle = 'rgba(255,93,108,' + (0.95 * fa).toFixed(3) + ')';
+      ctx.fillText('FOUND', lx + 10 * dpr, ly - 8 * dpr);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    }
+  }
+
+  // ---- Brand
+  shapes(w) {
+    const r = 0.5769, top = 3.25, px = 12, py = 14.83;
+    const pts = a => a.map(p => p[0].toFixed(3) + ',' + p[1].toFixed(3)).join(' ');
+    const arm = y => [px - (py - y) * r, y];
+    const dbl = s => { const o = [0.866 * w[2] * s, -0.5 * w[2] * s]; return [arm(5.3), arm(12.1)].map(p => [p[0] + o[0], p[1] + o[1]]); };
+    return [
+      { tag: 'polygon', w: w[0], points: pts([[1.875, top], [22.125, top], [12, 20.8]]) },
+      { tag: 'polyline', w: w[1], points: pts([[px + (py - top) * r, top], [px, py], arm(py - 1.4)]) },
+      { tag: 'polyline', w: w[2], points: pts(dbl(-1)) },
+      { tag: 'polyline', w: w[2], points: pts(dbl(1)) }];
+  }
+
+  mark(size) {
+    const h = React.createElement, J = { fill: 'none', strokeLinejoin: 'miter', strokeLinecap: 'butt' }, sh = this.shapes([1.5, 1, 0.55]);
+    return h('svg', { 'aria-hidden': 'true', viewBox: '0 0 24 24', style: { width: size, height: size, flex: 'none', display: 'block', transformOrigin: '50% 50%', animation: 'hunterTurn 5s linear infinite' } },
+      ...sh.map((s, i) => h(s.tag, { ...J, key: 's' + i, points: s.points, transform: 'translate(.45 .45)', stroke: '#16120e', strokeWidth: s.w })),
+      ...sh.map((s, i) => h(s.tag, { ...J, key: 'l' + i, points: s.points, stroke: '#9a9493', strokeWidth: s.w })));
+  }
+
+  shine() {
+    return { backgroundImage: 'linear-gradient(100deg,#a8a29f 0%,#cfc9c3 38%,#fffaf2 47%,#ffffff 50%,#fffaf2 53%,#cfc9c3 62%,#a8a29f 100%)', backgroundSize: '300% 100%', backgroundRepeat: 'no-repeat', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', animation: 'ichShine 4.5s ease-in-out infinite' };
+  }
+
+  build() {
+    if (this._b) return this._b;
+    const h = React.createElement;
+    this._b = {
+      lockup: h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'clamp(10px,1.6vw,24px)' } },
+        this.mark('clamp(34px,min(6.4vw,10.5vh),92px)'),
+        h('h1', { style: { ...this.shine(), margin: 0, marginRight: '-.12em', fontFamily: 'Chakra Petch', fontSize: 'clamp(34px,min(8.4vw,14vh),128px)', fontWeight: 700, letterSpacing: '.12em', lineHeight: 1 } }, 'ICHNEUTIC')),
+      scene: h('canvas', { ref: this.canvasRef, 'aria-hidden': 'true', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' } })
+    };
+    return this._b;
+  }
+
+  renderVals() {
+    return {
+      ...this.build(),
+      clock: this.state.clock,
+      wide: this.state.wide,
+      hud: this.props.hud ?? true,
+      signInLabel: this.state.signedIn ? 'My account' : 'Sign in'
+    };
+  }
+}
+
+</script>
+</body>
+</html>
